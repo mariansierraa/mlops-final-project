@@ -36,7 +36,7 @@ jobs:
           pytest tests/ -v
 
       - name: Train model
-        run: python src/train.py
+        run: python -m src.train
 
       - name: Upload artifacts
         if: always()
