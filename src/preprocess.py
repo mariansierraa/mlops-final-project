@@ -7,12 +7,12 @@ from src.config import get_config
 
 def download_data(url, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    
+
     # Si el archivo ya existe localmente, no intentar descargar
     if os.path.exists(path):
         print(f"Usando archivo local: {path}")
         return
-        
+
     print(f"Descargando desde: {url}")
     try:
         r = requests.get(url, timeout=30)
@@ -23,7 +23,9 @@ def download_data(url, path):
     except Exception as e:
         print(f"ERROR al descargar: {e}")
         print(f"\n>>> POR FAVOR: Descarga el archivo manualmente y colócalo en: {path}")
-        print(f">>> URL sugerida: https://www.kaggle.com/datasets/uciml/heart-disease-original-dataset")
+        print(">>> URL sugerida: "
+              "https://www.kaggle.com/datasets/uciml/"
+              "heart-disease-original-dataset")
         raise
 
 

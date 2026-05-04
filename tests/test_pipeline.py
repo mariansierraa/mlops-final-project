@@ -1,5 +1,4 @@
 ﻿import os
-import pytest
 from src.config import get_config
 from src.preprocess import download_data, preprocess
 from sklearn.ensemble import RandomForestClassifier
